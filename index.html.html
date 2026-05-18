@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Настя-ФЕЯчу счастье</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Montserrat', sans-serif;
+background: linear-gradient(180deg,#fff7f8 0%, #ffeef2 50%, #fff9f3 100%);
+color:#5b4b4b;
+overflow-x:hidden;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+}
+
+header{
+padding:60px 20px 30px;
+text-align:center;
+position:relative;
+}
+
+.glow{
+position:absolute;
+width:300px;
+height:300px;
+background:rgba(255,192,203,0.25);
+filter:blur(80px);
+border-radius:50%;
+top:-80px;
+left:50%;
+transform:translateX(-50%);
+z-index:-1;
+}
+
+h1{
+font-family:'Cormorant Garamond', serif;
+font-size:58px;
+color:#c48a8a;
+margin-bottom:10px;
+}
+
+.project{
+font-size:20px;
+color:#b78b8b;
+margin-bottom:20px;
+}
+
+.slogan{
+font-size:24px;
+font-weight:500;
+max-width:700px;
+margin:auto;
+line-height:1.5;
+color:#7b5f5f;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+padding:40px 0;
+}
+
+.photo-placeholder{
+background:white;
+border:2px dashed #d8b0b0;
+border-radius:30px;
+height:420px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+color:#aa7d7d;
+font-size:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.about{
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.06);
+}
+
+.about h2{
+font-family:'Cormorant Garamond', serif;
+font-size:42px;
+margin-bottom:20px;
+color:#c18d8d;
+}
+
+.about p{
+line-height:1.8;
+font-size:17px;
+}
+
+.test-section{
+padding:70px 0;
+}
+
+.test-card{
+background:white;
+padding:40px;
+border-radius:35px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+max-width:750px;
+margin:auto;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.test-card::before{
+content:"";
+position:absolute;
+top:-60px;
+right:-60px;
+width:180px;
+height:180px;
+background:rgba(255,215,0,0.15);
+border-radius:50%;
+}
+
+.test-title{
+font-family:'Cormorant Garamond', serif;
+font-size:46px;
+margin-bottom:20px;
+color:#b87d7d;
+}
+
+.question{
+font-size:22px;
+margin-bottom:30px;
+line-height:1.5;
+}
+
+.answers{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+button.answer-btn{
+padding:18px;
+border:none;
+border-radius:18px;
+background:linear-gradient(135deg,#ffdce5,#fff1f4);
+cursor:pointer;
+font-size:17px;
+transition:0.3s;
+color:#6f5555;
+font-weight:500;
+box-shadow:0 6px 15px rgba(0,0,0,0.05);
+}
+
+button.answer-btn:hover{
+transform:translateY(-3px);
+background:linear-gradient(135deg,#ffd0dc,#ffe5ea);
+}
+
+.result{
+display:none;
+margin-top:30px;
+padding:30px;
+border-radius:25px;
+background:#fff7fa;
+border:1px solid #f4d8dd;
+animation:fadeIn 0.6s ease;
+}
+
+.result h3{
+font-family:'Cormorant Garamond', serif;
+font-size:38px;
+margin-bottom:15px;
+color:#b67d7d;
+}
+
+.result p{
+font-size:18px;
+line-height:1.7;
+}
+
+.cta{
+text-align:center;
+padding:30px 0 80px;
+}
+
+.telegram-btn{
+display:inline-block;
+padding:18px 38px;
+border-radius:50px;
+background:linear-gradient(135deg,#f4c6d0,#d9a74f);
+color:white;
+font-size:18px;
+font-weight:600;
+text-decoration:none;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(217,167,79,0.35);
+}
+
+.telegram-btn:hover{
+transform:translateY(-4px) scale(1.02);
+}
+
+footer{
+padding:30px;
+text-align:center;
+font-size:15px;
+color:#9f7f7f;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:850px){
+.hero{
+grid-template-columns:1fr;
+}
+
+h1{
+font-size:44px;
+}
+
+.slogan{
+font-size:20px;
+}
+
+.test-title{
+font-size:36px;
+}
+
+.question{
+font-size:20px;
+}
+
+.photo-placeholder{
+height:320px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="glow"></div>
+
+<div class="container">
+<h1>Настя Пустовая</h1>
+
+<div class="project">
+Настя-ФЕЯчу счастье
+</div>
+
+<div class="slogan">
+«Ты уникальна, и твоя ценность не зависит от других.»
+</div>
+</div>
+</header>
+
+<section class="hero container">
+
+<div class="photo-placeholder">
+✨ ВСТАВЬ СВОЁ ФОТО ✨<br><br>
+Замени этот блок на своё изображение<br>
+или аватар в коде страницы
+</div>
+
+<div class="about">
+<h2>Обо мне</h2>
+
+<p>
+Я психолог и проводник к внутренней опоре 🌷
+</p>
+
+<br>
+
+<p>
+Помогаю женщинам вернуть ощущение собственной ценности,
+обрести спокойствие внутри и снова почувствовать себя
+классной, красивой и живой.
+</p>
+
+<br>
+
+<p>
+Через психологию, мягкую глубину и элементы матрицы судьбы
+мы вместе находим твой ресурс, силу и внутренний свет ✨
+</p>
+</div>
+</section>
+
+<section class="test-section">
+<div class="container">
+<div class="test-card">
+
+<div class="test-title">
+Тест: что мешает тебе чувствовать свою ценность?
+</div>
+
+<div class="question">
+Когда тебя критикуют или не замечают —
+что ты чувствуешь чаще всего?
+</div>
+
+<div class="answers">
+<button class="answer-btn" onclick="showResult(1)">
+Я сразу начинаю сомневаться в себе
+</button>
+
+<button class="answer-btn" onclick="showResult(2)">
+Стараюсь быть удобной и хорошей для всех
+</button>
+
+<button class="answer-btn" onclick="showResult(3)">
+Делаю вид что мне всё равно, но внутри больно
+</button>
+
+<button class="answer-btn" onclick="showResult(4)">
+Постоянно сравниваю себя с другими
+</button>
+</div>
+
+<div class="result" id="resultBox">
+<h3 id="resultTitle"></h3>
+<p id="resultText"></p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="cta">
+<a class="telegram-btn" href="https://t.me/NastyaLovelyCoach" target="_blank">
+Записаться к Насте 💖
+</a>
+</section>
+
+<footer>
+Настя Пустовая • Настя-ФЕЯчу счастье ✨
+</footer>
+
+<script>
+function showResult(type){
+const box = document.getElementById("resultBox");
+const title = document.getElementById("resultTitle");
+const text = document.getElementById("resultText");
+
+if(type === 1){
+title.innerHTML = "Ты слишком строга к себе";
+text.innerHTML = "Ты привыкла оценивать себя через мнение других. Но твоя ценность не исчезает, даже если кто-то тебя не понял. Сейчас тебе важно научиться поддерживать себя, а не только требовать от себя большего 💕";
+}
+
+if(type === 2){
+title.innerHTML = "Ты устала быть удобной";
+text.innerHTML = "Возможно, ты долго старалась заслужить любовь и одобрение. Но настоящая ценность начинается там, где ты разрешаешь себе быть собой — без постоянного доказательства своей хорошести 🌷";
+}
+
+if(type === 3){
+title.innerHTML = "Ты прячешь свою уязвимость";
+text.innerHTML = "Снаружи ты можешь выглядеть сильной, но внутри тебе очень нужна поддержка и принятие. Твоя чувствительность — не слабость, а часть твоей глубины ✨";
+}
+
+if(type === 4){
+title.innerHTML = "Ты потеряла контакт с собой";
+text.innerHTML = "Когда мы постоянно смотрим на других, мы перестаём слышать себя. Тебе важно снова увидеть свою уникальность и перестать измерять себя чужими успехами 💖";
+}
+
+box.style.display = "block";
+
+box.scrollIntoView({
+behavior:"smooth"
+});
+}
+</script>
+
+</body>
+</html>
